@@ -10,7 +10,7 @@ Historique des évolutions du projet Yams.
 - Conservation du défilement horizontal après validation ou rayage d'une case (les suites ne renvoient plus le tableau à gauche).
 - Mise à jour PWA plus fiable : cache `yams-v4`, page récupérée sans cache HTTP et vérification du service worker sans cache.
 - Séparation plus épaisse (3 px) entre les manches dans tout le tableau.
-- Petit padding à gauche des prénoms (police légèrement ajustée pour garder 8 caractères visibles).
+- Petit espace à gauche de l'encadré des prénoms (padding interne du champ inchangé).
 
 ## 2026-10-18
 - Alignement de la couleur du point (`·`) des cases Grande/Petite Suite sur celle des autres cases.
