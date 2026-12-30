@@ -155,18 +155,6 @@
     .table-scroll {
       overflow-x: auto;
       overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-padding-left: 160px;
-    }
-
-    .score-table .groupe-manches {
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-    }
-
-    .score-table .fin-manches {
-      scroll-snap-align: end;
-      scroll-snap-stop: always;
     }
 
     .score-table {
@@ -836,9 +824,7 @@
       html += '<thead><tr><th class="corner"></th>';
       for (let m = 0; m < manches; m++) {
         const sep = m > 0 ? ' separateur-manche' : '';
-        const groupe = m % 3 === 0 ? ' groupe-manches' : '';
-        const fin = m === manches - 1 ? ' fin-manches' : '';
-        html += `<th class="manche-top${sep}${groupe}${fin}" colspan="${players.length}" style="color:${MANCHE_COLORS[m % MANCHE_COLORS.length]}">Manche ${m + 1}</th>`;
+        html += `<th class="manche-top${sep}" colspan="${players.length}" style="color:${MANCHE_COLORS[m % MANCHE_COLORS.length]}">Manche ${m + 1}</th>`;
       }
       html += '</tr><tr><th class="corner"></th>';
       for (let m = 0; m < manches; m++) {
