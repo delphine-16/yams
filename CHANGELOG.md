@@ -12,7 +12,7 @@ Historique des évolutions du projet Yams.
 - Séparation plus épaisse (3 px) entre les manches dans tout le tableau.
 - Petit espace à gauche de l'encadré des prénoms (padding interne du champ inchangé).
 - Masquage de la bande visible à gauche de la colonne fixe AS/DEUX pendant le défilement horizontal, en conservant la bordure blanche du cadre.
-- Défilement horizontal avec accroche au début de chaque manche.
+- Défilement horizontal par pages de 3 manches, avec une position finale pour atteindre les dernières manches.
 
 ## 2026-10-18
 - Alignement de la couleur du point (`·`) des cases Grande/Petite Suite sur celle des autres cases.
