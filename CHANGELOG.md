@@ -4,6 +4,9 @@
 
 Historique des évolutions du projet Yams.
 
+## 2026-12-31
+- Hauteur des lignes fixe (43 px) en portrait : le tableau n'est plus étiré ni comprimé selon la hauteur de l'écran. S'il reste trop haut pour l'écran, il défile dans son cadre (jamais la page).
+
 ## 2026-12-30
 - Tablette en portrait : la feuille de score tient dans l'écran, sans défilement vertical (l'historique des parties reste défilant).
 - Prénoms des joueurs limités à 8 caractères et colonnes assez larges pour les afficher en entier ; défilement horizontal dès que le tableau dépasse l'écran (2 joueurs : à partir de 4 manches).
