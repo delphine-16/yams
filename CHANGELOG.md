@@ -6,6 +6,8 @@ Historique des évolutions du projet Yams.
 
 ## 2026-12-30
 - Tablette en portrait : la feuille de score tient dans l'écran, sans défilement vertical (l'historique des parties reste défilant).
+- Prénoms des joueurs limités à 8 caractères et colonnes assez larges pour les afficher en entier ; défilement horizontal dès que le tableau dépasse l'écran (2 joueurs : à partir de 4 manches).
+- Conservation du défilement horizontal après validation ou rayage d'une case (les suites ne renvoient plus le tableau à gauche).
 
 ## 2026-10-18
 - Alignement de la couleur du point (`·`) des cases Grande/Petite Suite sur celle des autres cases.

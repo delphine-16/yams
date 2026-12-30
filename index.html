@@ -211,20 +211,22 @@
     }
 
     .player-head {
-      padding: 8px 6px !important;
+      padding: 4px 0 !important;
     }
 
     .player-head-inner {
       display: flex;
-      gap: 6px;
+      gap: 2px;
       align-items: center;
       justify-content: center;
     }
 
-    .name-input {
+    input.name-input {
       flex: 1 1 auto;
       min-width: 0;
       max-width: 130px;
+      padding: 6px 2px;
+      font-size: 13px;
       text-align: center;
       font-weight: 700;
     }
@@ -595,10 +597,6 @@
         padding: 3px 4px !important;
       }
 
-      body.fit-view .name-input {
-        padding: 4px 8px;
-      }
-
       body.fit-view .final-row td,
       body.fit-view .final-row th {
         padding: 5px 4px;
@@ -624,6 +622,7 @@
     const STORAGE_CURRENT = 'yams.current';
     const STORAGE_HISTORY = 'yams.history';
     const RAYE = 'raye';
+    const LARGEUR_COL_MIN = 94;
 
     const SUITE_POINTS = {grandeSuite: 20, petiteSuite: 15};
     const BONUS = {brelan: 10, full: 20, carre: 30, grandeSuite: 40, petiteSuite: 40, yam: 50};
@@ -796,7 +795,7 @@
       const players = st.players;
       const manches = st.manches;
       const totalCols = players.length * manches + 1;
-      let html = `<div class="table-wrap"><table class="score-table" style="min-width:${160 + totalCols * 54}px">`;
+      let html = `<div class="table-wrap"><table class="score-table" style="min-width:${160 + (totalCols - 1) * LARGEUR_COL_MIN}px">`;
       html += '<colgroup><col style="width:160px">';
       for (let i = 0; i < totalCols - 1; i++) html += '<col>';
       html += '</colgroup>';
@@ -812,7 +811,7 @@
           } else {
             const rm = m === 0 ? `<button class="rm-btn" data-remove="${p.id}" title="Supprimer ce joueur">×</button>` : '<span class="rm-btn-spacer"></span>';
             html += `<th class="player-head"><div class="player-head-inner">`
-              + `<input class="name-input" data-name="${p.id}" value="${esc(p.name)}" placeholder="Prénom" autocomplete="off">${rm}`
+              + `<input class="name-input" data-name="${p.id}" value="${esc(p.name)}" placeholder="Prénom" autocomplete="off" maxlength="8">${rm}`
               + `</div></th>`;
           }
         }
@@ -874,6 +873,8 @@
 
     function renderMain() {
       document.body.classList.add('fit-view');
+      const ancienTableau = app.querySelector('.table-wrap');
+      const defilementHorizontal = ancienTableau ? ancienTableau.scrollLeft : 0;
       app.innerHTML = `
     <h1>YAMS</h1>
     <p class="subtitle">Compteur de points</p>
@@ -888,6 +889,8 @@
     </div>
     ${tableHTML(state, false)}
   `;
+      const nouveauTableau = app.querySelector('.table-wrap');
+      if (nouveauTableau) nouveauTableau.scrollLeft = defilementHorizontal;
     }
 
     function renderHistory() {

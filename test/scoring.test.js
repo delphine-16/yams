@@ -13,7 +13,7 @@ const script = match[1];
 function loadSandbox() {
   const sandbox = {
     document: {
-      getElementById: () => ({ innerHTML: '' }),
+      getElementById: () => ({ innerHTML: '', querySelector: () => null }),
       addEventListener: () => {},
       createElement: () => ({
         innerHTML: '', className: '', textContent: '', style: {},
@@ -44,7 +44,7 @@ function loadCapturingSandbox() {
   const saved = { value: null };
   const sandbox = {
     document: {
-      getElementById: () => ({ innerHTML: '' }),
+      getElementById: () => ({ innerHTML: '', querySelector: () => null }),
       addEventListener: () => {},
       createElement: () => ({
         innerHTML: '', className: '', textContent: '', style: {},
