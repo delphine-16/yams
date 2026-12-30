@@ -11,7 +11,7 @@ Historique des évolutions du projet Yams.
 - Mise à jour PWA plus fiable : cache `yams-v4`, page récupérée sans cache HTTP et vérification du service worker sans cache.
 - Séparation plus épaisse (3 px) entre les manches dans tout le tableau.
 - Petit espace à gauche de l'encadré des prénoms (padding interne du champ inchangé).
-- Masquage de la bande visible à gauche de la colonne fixe AS/DEUX pendant le défilement horizontal, en conservant la bordure blanche du cadre.
+- Masquage de la bande visible à gauche de la colonne fixe AS/DEUX pendant le défilement horizontal, en conservant la bordure blanche du cadre (liseré de 1 px résiduel supprimé).
 - Retour au défilement horizontal libre (suppression de l'accroche par manches).
 
 ## 2026-10-18
