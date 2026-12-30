@@ -4,6 +4,9 @@
 
 Historique des évolutions du projet Yams.
 
+## 2026-12-30
+- Tablette en portrait : la feuille de score tient dans l'écran, sans défilement vertical (l'historique des parties reste défilant).
+
 ## 2026-10-18
 - Alignement de la couleur du point (`·`) des cases Grande/Petite Suite sur celle des autres cases.
 

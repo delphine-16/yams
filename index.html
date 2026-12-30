@@ -527,6 +527,93 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Tablette en portrait : la feuille de score tient dans l'écran, sans défilement vertical */
+    @media (min-width: 600px) and (orientation: portrait) {
+      body.fit-view {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+
+      body.fit-view .app {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 10px 16px;
+        overflow: hidden;
+      }
+
+      body.fit-view h1 {
+        font-size: 30px;
+        line-height: 1;
+        margin: 0 0 2px;
+        letter-spacing: 4px;
+      }
+
+      body.fit-view .subtitle {
+        font-size: 12px;
+        margin: 0 0 6px;
+      }
+
+      body.fit-view .toolbar {
+        margin-bottom: 8px;
+        gap: 6px;
+      }
+
+      body.fit-view .btn,
+      body.fit-view select {
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+
+      body.fit-view .manches-label {
+        font-size: 13px;
+        gap: 6px;
+      }
+
+      body.fit-view .table-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+        padding: 4px;
+        overflow-x: auto;
+        overflow-y: hidden;
+      }
+
+      body.fit-view .score-table {
+        height: 100%;
+      }
+
+      body.fit-view .score-table th,
+      body.fit-view .score-table td {
+        padding: 1px 4px;
+      }
+
+      body.fit-view .player-head {
+        padding: 3px 4px !important;
+      }
+
+      body.fit-view .name-input {
+        padding: 4px 8px;
+      }
+
+      body.fit-view .final-row td,
+      body.fit-view .final-row th {
+        padding: 5px 4px;
+      }
+
+      body.fit-view .cell-inner {
+        height: 100%;
+      }
+
+      body.fit-view .cell-value,
+      body.fit-view .suite-value {
+        height: 100%;
+        min-height: 24px;
+      }
+    }
   </style>
 </head>
 
@@ -786,6 +873,7 @@
     }
 
     function renderMain() {
+      document.body.classList.add('fit-view');
       app.innerHTML = `
     <h1>YAMS</h1>
     <p class="subtitle">Compteur de points</p>
@@ -803,6 +891,7 @@
     }
 
     function renderHistory() {
+      document.body.classList.remove('fit-view');
       const h = loadHistory().slice().sort((a, b) => b.date.localeCompare(a.date));
       let html = `<div class="page-head"><button id="back-main" class="btn">← Retour</button><h2>Parties sauvegardées</h2></div>`;
       if (h.length === 0) {
@@ -823,6 +912,7 @@
     }
 
     function renderHistoryDetail(id) {
+      document.body.classList.add('fit-view');
       const item = loadHistory().find(x => x.id === id);
       if (!item) {renderHistory(); return;}
       const st = {players: item.players, manches: item.manches, scores: item.scores};
