@@ -155,6 +155,13 @@
     .table-scroll {
       overflow-x: auto;
       overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      scroll-padding-left: 160px;
+    }
+
+    .score-table .manche-top {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
 
     .score-table {
