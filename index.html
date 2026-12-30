@@ -145,11 +145,25 @@
     }
 
     .table-wrap {
+      --marge-gauche: 6px;
+      position: relative;
       background: var(--card);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
-      padding: 6px 6px 6px 7px;
+      padding: 6px;
+    }
+
+    .table-wrap::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: calc(var(--marge-gauche) + 1px);
+      background: var(--card);
+      z-index: 10;
+      pointer-events: none;
     }
 
     .table-scroll {
@@ -190,7 +204,7 @@
 
     .score-table .corner {
       position: sticky;
-      left: -1px;
+      left: 0.5px;
       z-index: 5;
       background: #faf8f3;
       width: 160px;
@@ -198,7 +212,7 @@
 
     .row-label {
       position: sticky;
-      left: -1px;
+      left: 0.5px;
       z-index: 2;
       text-align: left !important;
       background: #faf8f3;
@@ -593,10 +607,11 @@
       }
 
       body.fit-view .table-wrap {
+        --marge-gauche: 4px;
         flex: 1 1 auto;
         min-height: 0;
         display: flex;
-        padding: 4px 4px 4px 5px;
+        padding: 4px;
         overflow: hidden;
       }
 

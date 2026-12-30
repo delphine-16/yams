@@ -12,6 +12,7 @@ Historique des évolutions du projet Yams.
 - Séparation plus épaisse (3 px) entre les manches dans tout le tableau.
 - Petit espace à gauche de l'encadré des prénoms (padding interne du champ inchangé).
 - Masquage de la bande visible à gauche de la colonne fixe AS/DEUX pendant le défilement horizontal, en conservant la bordure blanche du cadre (liseré de 1 px résiduel supprimé).
+- Colonne fixe AS/DEUX stabilisée : plus de décalage au début du défilement horizontal.
 - Retour au défilement horizontal libre (suppression de l'accroche par manches).
 
 ## 2026-10-18
