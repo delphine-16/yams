@@ -172,6 +172,10 @@
       padding: 0 4px;
     }
 
+    .score-table .separateur-manche {
+      border-left: 3px solid #c9c2b3;
+    }
+
     .score-table thead th {
       background: #faf8f3;
       position: sticky;
@@ -801,16 +805,18 @@
       html += '</colgroup>';
       html += '<thead><tr><th class="corner"></th>';
       for (let m = 0; m < manches; m++) {
-        html += `<th class="manche-top" colspan="${players.length}" style="color:${MANCHE_COLORS[m % MANCHE_COLORS.length]}">Manche ${m + 1}</th>`;
+        const sep = m > 0 ? ' separateur-manche' : '';
+        html += `<th class="manche-top${sep}" colspan="${players.length}" style="color:${MANCHE_COLORS[m % MANCHE_COLORS.length]}">Manche ${m + 1}</th>`;
       }
       html += '</tr><tr><th class="corner"></th>';
       for (let m = 0; m < manches; m++) {
         for (const p of players) {
+          const sep = m > 0 && p === players[0] ? ' separateur-manche' : '';
           if (readOnly) {
-            html += `<th class="player-head">${esc(p.name || '—')}</th>`;
+            html += `<th class="player-head${sep}">${esc(p.name || '—')}</th>`;
           } else {
             const rm = m === 0 ? `<button class="rm-btn" data-remove="${p.id}" title="Supprimer ce joueur">×</button>` : '<span class="rm-btn-spacer"></span>';
-            html += `<th class="player-head"><div class="player-head-inner">`
+            html += `<th class="player-head${sep}"><div class="player-head-inner">`
               + `<input class="name-input" data-name="${p.id}" value="${esc(p.name)}" placeholder="Prénom" autocomplete="off" maxlength="8">${rm}`
               + `</div></th>`;
           }
@@ -824,16 +830,17 @@
           html += `<tr><th class="row-label combo">${row.label}${bonusNote}</th>`;
           for (let m = 0; m < manches; m++) {
             for (const p of players) {
+              const sep = m > 0 && p === players[0] ? ' separateur-manche' : '';
               const raw = getScore(st, p.id, m, row.id);
               const score = computeScore(row.id, raw);
               const spec = INPUT_SPEC[row.id];
               if (readOnly) {
                 const display = raw === RAYE ? '✗' : (raw == null ? '' : score);
-                html += `<td class="score-cell${raw == null ? ' empty' : ''}${raw === RAYE ? ' raye' : ''}">${display}</td>`;
+                html += `<td class="score-cell${sep}${raw == null ? ' empty' : ''}${raw === RAYE ? ' raye' : ''}">${display}</td>`;
               } else if (spec.kind === 'suite') {
-                html += `<td class="score-cell"><div class="cell-inner">${suiteValueHTML(row.id, p.id, m, raw)}</div></td>`;
+                html += `<td class="score-cell${sep}"><div class="cell-inner">${suiteValueHTML(row.id, p.id, m, raw)}</div></td>`;
               } else {
-                html += `<td class="score-cell num-cell"><div class="cell-inner">${cellValueHTML(row.id, p.id, m, raw)}</div></td>`;
+                html += `<td class="score-cell num-cell${sep}"><div class="cell-inner">${cellValueHTML(row.id, p.id, m, raw)}</div></td>`;
               }
             }
           }
@@ -843,7 +850,8 @@
           html += `<tr class="total-row"><th class="row-label">TOTAL ${row.section}${note}</th>`;
           for (let m = 0; m < manches; m++) {
             for (const p of players) {
-              html += `<td class="total-cell" data-tp="${p.id}" data-tm="${m}" data-ts="${row.section}">${sectionTotal(st, p.id, m, row.section)}</td>`;
+              const sep = m > 0 && p === players[0] ? ' separateur-manche' : '';
+              html += `<td class="total-cell${sep}" data-tp="${p.id}" data-tm="${m}" data-ts="${row.section}">${sectionTotal(st, p.id, m, row.section)}</td>`;
             }
           }
           html += '</tr>';
@@ -855,7 +863,8 @@
         const max = Math.max(...totals);
         players.forEach((p, i) => {
           const winner = max > 0 && totals[i] === max;
-          html += `<td class="final-cell${winner ? ' winner' : ''}" data-final-player="${p.id}" data-final-manche="${m}">${totals[i]}</td>`;
+          const sep = m > 0 && i === 0 ? ' separateur-manche' : '';
+          html += `<td class="final-cell${sep}${winner ? ' winner' : ''}" data-final-player="${p.id}" data-final-manche="${m}">${totals[i]}</td>`;
         });
       }
       html += '</tr>';
