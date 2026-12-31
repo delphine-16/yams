@@ -914,26 +914,30 @@
     }
 
     function ajusterLargeur() {
+      const defilement = app.querySelector('.table-scroll');
+      const position = defilement ? defilement.scrollLeft : 0;
       const cadre = app.querySelector('.table-wrap');
       app.style.maxWidth = '';
       if (cadre) cadre.style.maxWidth = '';
-      if (!document.body.classList.contains('fit-view')
-        || !matchMedia('(min-width: 600px) and (orientation: portrait)').matches
-        || !state.players.length || !cadre) {
-        return;
+      if (cadre
+        && document.body.classList.contains('fit-view')
+        && matchMedia('(min-width: 600px) and (orientation: portrait)').matches
+        && state.players.length) {
+        const barre = app.querySelector('.toolbar').scrollWidth;
+        const dispo = Math.min(window.innerWidth, 1400) - 32;
+        const marge = parseFloat(getComputedStyle(cadre).paddingLeft) || 0;
+        const manche = state.players.length * LARGEUR_COL_MIN;
+        const nb = Math.min(MANCHES_VISIBLES, state.manches,
+          Math.max(1, Math.floor((dispo - 2 * marge - 160) / manche)));
+        const largeurCarte = 2 * marge + 160 + nb * manche - (nb < state.manches ? 4 : 0);
+        if (largeurCarte <= dispo) {
+          cadre.style.maxWidth = largeurCarte + 'px';
+          cadre.style.marginLeft = 'auto';
+          cadre.style.marginRight = 'auto';
+          app.style.maxWidth = Math.max(largeurCarte, Math.min(barre + 8, dispo)) + 32 + 'px';
+        }
       }
-      const barre = app.querySelector('.toolbar').scrollWidth;
-      const dispo = Math.min(window.innerWidth, 1400) - 32;
-      const marge = parseFloat(getComputedStyle(cadre).paddingLeft) || 0;
-      const manche = state.players.length * LARGEUR_COL_MIN;
-      const nb = Math.min(MANCHES_VISIBLES, state.manches,
-        Math.max(1, Math.floor((dispo - 2 * marge - 160) / manche)));
-      const largeurCarte = 2 * marge + 160 + nb * manche - (nb < state.manches ? 4 : 0);
-      if (largeurCarte > dispo) return;
-      cadre.style.maxWidth = largeurCarte + 'px';
-      cadre.style.marginLeft = 'auto';
-      cadre.style.marginRight = 'auto';
-      app.style.maxWidth = Math.max(largeurCarte, Math.min(barre + 8, dispo)) + 32 + 'px';
+      if (defilement) defilement.scrollLeft = position;
     }
 
     function renderHistory() {
@@ -1046,7 +1050,12 @@
         inner.innerHTML = cellInputsHTML(comboId, pid, manche, raw) + rayerBtn;
       }
       const first = inner.querySelector('.cell-input, .suite-action');
-      if (first) first.focus();
+      if (first) {
+        const defilement = cell.closest('.table-scroll');
+        const position = defilement ? defilement.scrollLeft : 0;
+        first.focus({preventScroll: true});
+        if (defilement) defilement.scrollLeft = position;
+      }
     }
 
     function fermerEditeurs() {
