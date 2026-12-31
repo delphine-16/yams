@@ -5,6 +5,8 @@
 Historique des évolutions du projet Yams.
 
 ## 2026-12-31
+- Bordure blanche du cadre portée à 6 px (au lieu de 4) sur les quatre côtés.
+- Espacement entre les boutons porté à 8 px (au lieu de 4), toujours sur une seule ligne.
 - Ligne des boutons toujours sur une seule ligne en portrait : pas de retour à la ligne, libellés insécables, taille de police réduite automatiquement sur les écrans étroits (13 px, jusqu'à 10 px vers 600 px de large).
 - Largeur de l'ensemble réduite en portrait : la carte du tableau n'affiche plus que des manches entières, sans colonne coupée ni début de la manche suivante au bord droit ; la page, elle, garde la largeur nécessaire aux boutons (une seule ligne) et la carte est centrée.
 - Marge sous la ligne des boutons portée à 24 px (20 px au-dessus).

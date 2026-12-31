@@ -593,12 +593,12 @@
       body.fit-view .toolbar {
         flex-wrap: nowrap;
         margin: 14px 0 24px;
-        gap: 4px;
+        gap: 8px;
       }
 
       body.fit-view .btn,
       body.fit-view select {
-        padding: 6px 8px;
+        padding: 6px 6px;
         font-size: min(13px, 1.7vw);
         white-space: nowrap;
       }
@@ -610,7 +610,7 @@
       }
 
       body.fit-view .table-wrap {
-        --marge-cote: 4px;
+        --marge-cote: 6px;
         flex: 0 1 auto;
         min-height: 0;
         display: flex;
@@ -923,11 +923,12 @@
       }
       const barre = app.querySelector('.toolbar').scrollWidth;
       const dispo = Math.min(window.innerWidth, 1400) - 32;
+      const marge = parseFloat(getComputedStyle(cadre).paddingLeft) || 0;
       const manche = state.players.length * LARGEUR_COL_MIN;
       const entier = 160 + state.manches * manche;
-      if (entier <= dispo - 8) return;
-      const nb = Math.max(1, Math.floor((dispo - 8 - 160) / manche));
-      const largeurCarte = 8 + 160 + nb * manche - 4;
+      if (entier + 2 * marge <= dispo) return;
+      const nb = Math.max(1, Math.floor((dispo - 2 * marge - 160) / manche));
+      const largeurCarte = 2 * marge + 160 + nb * manche - 4;
       if (largeurCarte > dispo) return;
       cadre.style.maxWidth = largeurCarte + 'px';
       cadre.style.marginLeft = 'auto';
