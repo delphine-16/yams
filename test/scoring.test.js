@@ -13,18 +13,20 @@ const script = match[1];
 function loadSandbox() {
   const sandbox = {
     document: {
-      getElementById: () => ({ innerHTML: '', querySelector: () => null }),
+      getElementById: () => ({ innerHTML: '', style: {}, querySelector: () => null }),
       addEventListener: () => {},
       createElement: () => ({
         innerHTML: '', className: '', textContent: '', style: {},
         classList: { add() {}, remove() {}, toggle() {} },
         querySelector: () => null, querySelectorAll: () => [], remove() {}, addEventListener() {},
       }),
-      body: { appendChild: () => {}, classList: { add() {}, remove() {}, toggle() {} } },
+      body: { appendChild: () => {}, classList: { add() {}, remove() {}, contains: () => false, toggle() {} } },
       querySelectorAll: () => [],
     },
     localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
     requestAnimationFrame: () => {},
+    matchMedia: () => ({matches: false}),
+    window: {innerWidth: 1024, addEventListener: () => {}},
     confirm: () => false,
   };
   vm.createContext(sandbox);
@@ -44,18 +46,20 @@ function loadCapturingSandbox() {
   const saved = { value: null };
   const sandbox = {
     document: {
-      getElementById: () => ({ innerHTML: '', querySelector: () => null }),
+      getElementById: () => ({ innerHTML: '', style: {}, querySelector: () => null }),
       addEventListener: () => {},
       createElement: () => ({
         innerHTML: '', className: '', textContent: '', style: {},
         classList: { add() {}, remove() {}, toggle() {} },
         querySelector: () => null, querySelectorAll: () => [], remove() {}, addEventListener() {},
       }),
-      body: { appendChild: () => {}, classList: { add() {}, remove() {}, toggle() {} } },
+      body: { appendChild: () => {}, classList: { add() {}, remove() {}, contains: () => false, toggle() {} } },
       querySelectorAll: () => [],
     },
     localStorage: { getItem: () => null, setItem: (k, v) => { saved.value = JSON.parse(v); }, removeItem: () => {} },
     requestAnimationFrame: () => {},
+    matchMedia: () => ({matches: false}),
+    window: {innerWidth: 1024, addEventListener: () => {}},
     confirm: () => false,
   };
   vm.createContext(sandbox);

@@ -145,13 +145,13 @@
     }
 
     .table-wrap {
-      --marge-cote: 12px;
+      --marge-cote: 6px;
       position: relative;
       background: var(--card);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
-      padding: 6px var(--marge-cote);
+      padding: var(--marge-cote);
     }
 
     .table-wrap::after {
@@ -591,7 +591,7 @@
       }
 
       body.fit-view .toolbar {
-        margin: 14px 0 16px;
+        margin: 14px 0 24px;
         gap: 6px;
       }
 
@@ -607,11 +607,11 @@
       }
 
       body.fit-view .table-wrap {
-        --marge-cote: 10px;
+        --marge-cote: 4px;
         flex: 0 1 auto;
         min-height: 0;
         display: flex;
-        padding: 4px var(--marge-cote);
+        padding: var(--marge-cote);
         overflow: hidden;
       }
 
@@ -906,10 +906,30 @@
   `;
       const nouveauTableau = app.querySelector('.table-scroll');
       if (nouveauTableau) nouveauTableau.scrollLeft = defilementHorizontal;
+      ajusterLargeur();
+    }
+
+    function ajusterLargeur() {
+      if (!document.body.classList.contains('fit-view')
+        || !matchMedia('(min-width: 600px) and (orientation: portrait)').matches
+        || !state.players.length) {
+        app.style.maxWidth = '';
+        return;
+      }
+      const dispo = Math.min(window.innerWidth, 1400) - 32;
+      const manche = state.players.length * LARGEUR_COL_MIN;
+      const entier = 160 + state.manches * manche;
+      if (entier <= dispo - 8) {
+        app.style.maxWidth = '';
+        return;
+      }
+      const nb = Math.max(1, Math.floor((dispo - 8 - 160) / manche));
+      app.style.maxWidth = (8 + 160 + nb * manche - 4 + 32) + 'px';
     }
 
     function renderHistory() {
       document.body.classList.remove('fit-view');
+      app.style.maxWidth = '';
       const h = loadHistory().slice().sort((a, b) => b.date.localeCompare(a.date));
       let html = `<div class="page-head"><button id="back-main" class="btn">← Retour</button><h2>Parties sauvegardées</h2></div>`;
       if (h.length === 0) {
@@ -931,6 +951,7 @@
 
     function renderHistoryDetail(id) {
       document.body.classList.add('fit-view');
+      app.style.maxWidth = '';
       const item = loadHistory().find(x => x.id === id);
       if (!item) {renderHistory(); return;}
       const st = {players: item.players, manches: item.manches, scores: item.scores};
@@ -1163,6 +1184,7 @@
     /* ---------- Démarrage ---------- */
     loadCurrent();
     renderMain();
+    window.addEventListener('resize', ajusterLargeur);
   </script>
   <script>
     if ('serviceWorker' in navigator) {
