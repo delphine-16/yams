@@ -5,6 +5,7 @@
 Historique des évolutions du projet Yams.
 
 ## 2026-12-31
+- Un clic en dehors du tableau referme la case ouverte par erreur (saisie d'un total, Grande/Petite Suite, bouton « Rayer ») et rétablit son affichage normal. Une valeur numérique déjà tapée reste enregistrée.
 - Hauteur des lignes fixe (43 px) en portrait : le tableau n'est plus étiré ni comprimé selon la hauteur de l'écran. S'il reste trop haut pour l'écran, il défile dans son cadre (jamais la page).
 - Cadre blanc : bordure de 6 px sur les quatre côtés, et le cadre s'arrête 6 px sous le tableau (plus de bande blanche vide d'une quarantaine de pixels en bas).
 - Largeur de la carte indépendante du nombre de manches choisi : elle affiche toujours 3 manches entières au maximum (moins si elles ne tiennent pas en largeur), sans colonne étirée ni début de manche suivante au bord droit. Choisir 3, 6 ou 10 manches donne la même largeur (4 px d'écart, dus au masquage du séparateur de la manche suivante).

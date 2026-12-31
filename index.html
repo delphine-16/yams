@@ -1031,6 +1031,11 @@
       const spec = INPUT_SPEC[comboId];
       const raw = getScore(state, pid, manche, comboId);
       const inner = btn.closest('.cell-inner');
+      const cell = btn.closest('td');
+      cell.classList.add('en-edition');
+      cell.dataset.editionCombo = comboId;
+      cell.dataset.editionPlayer = pid;
+      cell.dataset.editionManche = manche;
       const rayerBtn = `<button type="button" class="rayer-case-btn" data-rayer-case="${comboId}" data-player="${pid}" data-manche="${manche}">Rayer</button>`;
       if (spec.kind === 'suite') {
         const action = raw != null && raw !== RAYE
@@ -1042,6 +1047,22 @@
       }
       const first = inner.querySelector('.cell-input, .suite-action');
       if (first) first.focus();
+    }
+
+    function fermerEditeurs() {
+      document.querySelectorAll('td.en-edition').forEach(cell => {
+        const comboId = cell.dataset.editionCombo;
+        const pid = +cell.dataset.editionPlayer;
+        const manche = +cell.dataset.editionManche;
+        const raw = getScore(state, pid, manche, comboId);
+        cell.querySelector('.cell-inner').innerHTML = INPUT_SPEC[comboId].kind === 'suite'
+          ? suiteValueHTML(comboId, pid, manche, raw)
+          : cellValueHTML(comboId, pid, manche, raw);
+        cell.classList.remove('en-edition');
+        delete cell.dataset.editionCombo;
+        delete cell.dataset.editionPlayer;
+        delete cell.dataset.editionManche;
+      });
     }
 
     /* ---------- Actions ---------- */
@@ -1113,6 +1134,7 @@
     /* ---------- Écouteurs globaux ---------- */
     document.addEventListener('click', e => {
       const t = e.target;
+      if (!t.closest('.score-table')) fermerEditeurs();
       if (t.closest('#add-player')) {addPlayer(); return;}
       if (t.closest('#save-game')) {saveGameToHistory(); return;}
       if (t.closest('#open-history')) {renderHistory(); return;}
