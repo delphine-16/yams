@@ -145,13 +145,13 @@
     }
 
     .table-wrap {
-      --marge-gauche: 6px;
+      --marge-cote: 12px;
       position: relative;
       background: var(--card);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
-      padding: 6px;
+      padding: 6px var(--marge-cote);
     }
 
     .table-wrap::after {
@@ -160,7 +160,7 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: calc(var(--marge-gauche) + 1px);
+      width: calc(var(--marge-cote) + 1px);
       background: var(--card);
       z-index: 10;
       pointer-events: none;
@@ -591,7 +591,7 @@
       }
 
       body.fit-view .toolbar {
-        margin-bottom: 8px;
+        margin: 14px 0 16px;
         gap: 6px;
       }
 
@@ -607,11 +607,11 @@
       }
 
       body.fit-view .table-wrap {
-        --marge-gauche: 4px;
-        flex: 1 1 auto;
+        --marge-cote: 10px;
+        flex: 0 1 auto;
         min-height: 0;
         display: flex;
-        padding: 4px;
+        padding: 4px var(--marge-cote);
         overflow: hidden;
       }
 

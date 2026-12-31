@@ -5,6 +5,9 @@
 Historique des évolutions du projet Yams.
 
 ## 2026-12-31
+- Marges latérales dans le cadre blanc (12 px, 10 px en portrait) : le début de la manche suivante n'apparaît plus collé au bord droit.
+- Le cadre blanc s'arrête à 4 px sous le tableau (marge du bas identique à celle du haut), au lieu de laisser une bande blanche vide d'une quarantaine de pixels.
+- Plus d'aération au-dessus et en dessous de la ligne des boutons.
 - Hauteur des lignes fixe (43 px) en portrait : le tableau n'est plus étiré ni comprimé selon la hauteur de l'écran. S'il reste trop haut pour l'écran, il défile dans son cadre (jamais la page).
 
 ## 2026-12-30
