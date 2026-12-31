@@ -5,7 +5,7 @@
 Historique des évolutions du projet Yams.
 
 ## 2026-12-31
-- Largeur de l'ensemble réduite en portrait : la page n'affiche plus que des manches entières, sans colonne coupée ni début de la manche suivante au bord droit ; le bloc (titre, boutons, cadre) est centré et ses marges valent 4 px de chaque côté.
+- Largeur de l'ensemble réduite en portrait : la carte du tableau n'affiche plus que des manches entières, sans colonne coupée ni début de la manche suivante au bord droit ; la page, elle, garde la largeur nécessaire aux boutons (une seule ligne) et la carte est centrée.
 - Marge sous la ligne des boutons portée à 24 px (20 px au-dessus).
 - Marges latérales dans le cadre blanc revenues à 4 px, comme en haut et en bas.
 - Le cadre blanc s'arrête à 4 px sous le tableau (marge du bas identique à celle du haut), au lieu de laisser une bande blanche vide d'une quarantaine de pixels.
