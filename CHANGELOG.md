@@ -5,14 +5,12 @@
 Historique des évolutions du projet Yams.
 
 ## 2026-12-31
-- Bordure blanche du cadre portée à 6 px (au lieu de 4) sur les quatre côtés.
-- Espacement entre les boutons porté à 8 px (au lieu de 4), toujours sur une seule ligne.
-- Ligne des boutons toujours sur une seule ligne en portrait : pas de retour à la ligne, libellés insécables, taille de police réduite automatiquement sur les écrans étroits (13 px, jusqu'à 10 px vers 600 px de large).
-- Largeur de l'ensemble réduite en portrait : la carte du tableau n'affiche plus que des manches entières, sans colonne coupée ni début de la manche suivante au bord droit ; la page, elle, garde la largeur nécessaire aux boutons (une seule ligne) et la carte est centrée.
-- Marge sous la ligne des boutons portée à 24 px (20 px au-dessus).
-- Marges latérales dans le cadre blanc revenues à 4 px, comme en haut et en bas.
-- Le cadre blanc s'arrête à 4 px sous le tableau (marge du bas identique à celle du haut), au lieu de laisser une bande blanche vide d'une quarantaine de pixels.
 - Hauteur des lignes fixe (43 px) en portrait : le tableau n'est plus étiré ni comprimé selon la hauteur de l'écran. S'il reste trop haut pour l'écran, il défile dans son cadre (jamais la page).
+- Cadre blanc : bordure de 6 px sur les quatre côtés, et le cadre s'arrête 6 px sous le tableau (plus de bande blanche vide d'une quarantaine de pixels en bas).
+- Largeur de la carte indépendante du nombre de manches choisi : elle affiche toujours 3 manches entières au maximum (moins si elles ne tiennent pas en largeur), sans colonne étirée ni début de manche suivante au bord droit. Choisir 3, 6 ou 10 manches donne la même largeur (4 px d'écart, dus au masquage du séparateur de la manche suivante).
+- La page garde la largeur nécessaire aux boutons et la carte est centrée.
+- Ligne des boutons toujours sur une seule ligne en portrait : pas de retour à la ligne, libellés insécables, espacement de 8 px, taille de police réduite automatiquement sur les écrans étroits (13 px, jusqu'à 10 px vers 600 px de large).
+- Marge sous la ligne des boutons portée à 24 px (20 px au-dessus).
 
 ## 2026-12-30
 - Tablette en portrait : la feuille de score tient dans l'écran, sans défilement vertical (l'historique des parties reste défilant).

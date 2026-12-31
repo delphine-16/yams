@@ -636,6 +636,7 @@
     const STORAGE_HISTORY = 'yams.history';
     const RAYE = 'raye';
     const LARGEUR_COL_MIN = 94;
+    const MANCHES_VISIBLES = 3;
 
     const SUITE_POINTS = {grandeSuite: 20, petiteSuite: 15};
     const BONUS = {brelan: 10, full: 20, carre: 30, grandeSuite: 40, petiteSuite: 40, yam: 50};
@@ -925,10 +926,9 @@
       const dispo = Math.min(window.innerWidth, 1400) - 32;
       const marge = parseFloat(getComputedStyle(cadre).paddingLeft) || 0;
       const manche = state.players.length * LARGEUR_COL_MIN;
-      const entier = 160 + state.manches * manche;
-      if (entier + 2 * marge <= dispo) return;
-      const nb = Math.max(1, Math.floor((dispo - 2 * marge - 160) / manche));
-      const largeurCarte = 2 * marge + 160 + nb * manche - 4;
+      const nb = Math.min(MANCHES_VISIBLES, state.manches,
+        Math.max(1, Math.floor((dispo - 2 * marge - 160) / manche)));
+      const largeurCarte = 2 * marge + 160 + nb * manche - (nb < state.manches ? 4 : 0);
       if (largeurCarte > dispo) return;
       cadre.style.maxWidth = largeurCarte + 'px';
       cadre.style.marginLeft = 'auto';
