@@ -910,21 +910,26 @@
     }
 
     function ajusterLargeur() {
+      const cadre = app.querySelector('.table-wrap');
+      app.style.maxWidth = '';
+      if (cadre) cadre.style.maxWidth = '';
       if (!document.body.classList.contains('fit-view')
         || !matchMedia('(min-width: 600px) and (orientation: portrait)').matches
-        || !state.players.length) {
-        app.style.maxWidth = '';
+        || !state.players.length || !cadre) {
         return;
       }
+      const barre = app.querySelector('.toolbar').scrollWidth;
       const dispo = Math.min(window.innerWidth, 1400) - 32;
       const manche = state.players.length * LARGEUR_COL_MIN;
       const entier = 160 + state.manches * manche;
-      if (entier <= dispo - 8) {
-        app.style.maxWidth = '';
-        return;
-      }
+      if (entier <= dispo - 8) return;
       const nb = Math.max(1, Math.floor((dispo - 8 - 160) / manche));
-      app.style.maxWidth = (8 + 160 + nb * manche - 4 + 32) + 'px';
+      const largeurCarte = 8 + 160 + nb * manche - 4;
+      if (largeurCarte > dispo) return;
+      cadre.style.maxWidth = largeurCarte + 'px';
+      cadre.style.marginLeft = 'auto';
+      cadre.style.marginRight = 'auto';
+      app.style.maxWidth = Math.max(largeurCarte, Math.min(barre + 8, dispo)) + 32 + 'px';
     }
 
     function renderHistory() {
