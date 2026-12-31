@@ -591,19 +591,22 @@
       }
 
       body.fit-view .toolbar {
+        flex-wrap: nowrap;
         margin: 14px 0 24px;
-        gap: 6px;
+        gap: 4px;
       }
 
       body.fit-view .btn,
       body.fit-view select {
-        padding: 6px 10px;
-        font-size: 13px;
+        padding: 6px 8px;
+        font-size: min(13px, 1.7vw);
+        white-space: nowrap;
       }
 
       body.fit-view .manches-label {
-        font-size: 13px;
-        gap: 6px;
+        font-size: min(13px, 1.7vw);
+        gap: 4px;
+        white-space: nowrap;
       }
 
       body.fit-view .table-wrap {
