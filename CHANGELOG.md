@@ -5,6 +5,7 @@
 Historique des évolutions du projet Yams.
 
 ## 2026-12-31
+- Correction : au-delà de 3 manches, valider une suite ou rayer une case ne ramène plus le tableau vers la gauche. La largeur de la carte est désormais appliquée avant de restaurer la position de défilement (l'ancien ordre recadrait le défilement, jusqu'à 56 px de perte).
 - Un clic en dehors du tableau referme la case ouverte par erreur (saisie d'un total, Grande/Petite Suite, bouton « Rayer ») et rétablit son affichage normal. Une valeur numérique déjà tapée reste enregistrée.
 - Hauteur des lignes fixe (43 px) en portrait : le tableau n'est plus étiré ni comprimé selon la hauteur de l'écran. S'il reste trop haut pour l'écran, il défile dans son cadre (jamais la page).
 - Cadre blanc : bordure de 6 px sur les quatre côtés, et le cadre s'arrête 6 px sous le tableau (plus de bande blanche vide d'une quarantaine de pixels en bas).

@@ -909,8 +909,8 @@
     ${tableHTML(state, false)}
   `;
       const nouveauTableau = app.querySelector('.table-scroll');
-      if (nouveauTableau) nouveauTableau.scrollLeft = defilementHorizontal;
       ajusterLargeur();
+      if (nouveauTableau) nouveauTableau.scrollLeft = defilementHorizontal;
     }
 
     function ajusterLargeur() {
